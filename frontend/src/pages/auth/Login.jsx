@@ -18,7 +18,6 @@ const LoginPage = () => {
 
   useEffect(() => {
     if (isAuthenticated) {
-      console.log('✅ User authenticated, navigating to home')
       navigate('/')
     }
   }, [isAuthenticated, navigate])
@@ -29,34 +28,7 @@ const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
-    console.log('🔑 LOGIN PAGE: Starting login process...')
-    console.log('🔑 LOGIN PAGE: Email:', formData.email)
-    
-    try {
-      const result = await dispatch(login(formData))
-      
-      console.log('🔑 LOGIN PAGE: Dispatch result:', result)
-      console.log('🔑 LOGIN PAGE: Result type:', result.type)
-      
-      if (result.type === 'auth/login/fulfilled') {
-        console.log('✅ LOGIN PAGE: Login fulfilled!')
-        
-        // Check if token was saved
-        const token = localStorage.getItem('accessToken')
-        console.log('🔑 LOGIN PAGE: Token in storage after login?', !!token)
-        
-        if (token) {
-          console.log('✅ LOGIN PAGE: Token confirmed, length:', token.length)
-        } else {
-          console.error('❌ LOGIN PAGE: Token not found after successful login!')
-        }
-      } else if (result.type === 'auth/login/rejected') {
-        console.error('❌ LOGIN PAGE: Login rejected:', result.payload)
-      }
-    } catch (error) {
-      console.error('❌ LOGIN PAGE: Error during login:', error)
-    }
+    await dispatch(login(formData))
   }
 
   return (
@@ -130,14 +102,6 @@ const LoginPage = () => {
             </div>
           </form>
         </Card>
-
-        {/* Debug Info (remove in production) */}
-        <div className="mt-4 p-4 bg-gray-800 text-white text-xs rounded-lg">
-          <div className="font-bold mb-2">🔍 Debug Info:</div>
-          <div>Is Authenticated: {isAuthenticated ? '✅ Yes' : '❌ No'}</div>
-          <div>Loading: {loading ? '⏳ Yes' : '✅ No'}</div>
-          <div>Token in Storage: {localStorage.getItem('accessToken') ? '✅ Yes' : '❌ No'}</div>
-        </div>
       </div>
     </div>
   )

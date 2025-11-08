@@ -29,7 +29,6 @@ const ProfilePage = () => {
   // Load user data on mount ONLY ONCE if not already loaded
   useEffect(() => {
     if (!user) {
-      console.log('👤 PROFILE: Loading user data...')
       dispatch(loadUser())
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -38,7 +37,6 @@ const ProfilePage = () => {
   // Update form data when user data changes
   useEffect(() => {
     if (user) {
-      console.log('📝 PROFILE: User data changed, updating form:', user)
       setFormData({
         first_name: user.first_name || '',
         last_name: user.last_name || '',
@@ -80,7 +78,6 @@ const ProfilePage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('📝 PROFILE: Submitting update with:', formData)
     
     // Prepare data for submission
     const submitData = new FormData()
@@ -96,15 +93,11 @@ const ProfilePage = () => {
     }
     
     const result = await dispatch(updateProfile(submitData))
-    console.log('📝 PROFILE: Update result:', result)
     
     if (result.type === 'auth/updateProfile/fulfilled') {
-      console.log('✅ PROFILE: Update successful, new user data:', result.payload)
       setIsEditing(false)
       setProfilePicture(null) // Clear file input
       // Form will auto-update via useEffect when Redux state changes
-    } else {
-      console.error('❌ PROFILE: Update failed:', result)
     }
   }
 
@@ -118,18 +111,8 @@ const ProfilePage = () => {
     }
   }
 
-  // DEBUG: Log current state
-  console.log('👤 PROFILE PAGE STATE:', {
-    hasUser: !!user,
-    loading,
-    userEmail: user?.email,
-    userName: user?.first_name + ' ' + user?.last_name,
-    userObject: user
-  })
-
   // Show loading spinner while user data is loading
   if (loading && !user) {
-    console.log('🔄 PROFILE: Showing loading spinner')
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loading size="lg" />
@@ -140,7 +123,6 @@ const ProfilePage = () => {
 
   // Show message if no user data after loading
   if (!user && !loading) {
-    console.error('❌ PROFILE: No user data found after loading!')
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -152,8 +134,6 @@ const ProfilePage = () => {
       </div>
     )
   }
-
-  console.log('✅ PROFILE: Rendering profile UI with user data')
 
   return (
     <div className="min-h-screen bg-gray-50">

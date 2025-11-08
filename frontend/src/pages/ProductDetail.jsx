@@ -25,29 +25,15 @@ const ProductDetailPage = () => {
   }, [dispatch, slug])
 
   const handleAddToCart = () => {
-    console.log('🛒 Add to Cart clicked:', { 
-      isAuthenticated, 
-      productId: product.id, 
-      quantity,
-      productData: product 
-    })
     if (!isAuthenticated) {
-      console.log('❌ Not authenticated, redirecting to login')
       navigate('/login')
       return
     }
-    console.log('✅ Dispatching addToCart action with:', { product_id: product.id, quantity })
     dispatch(addToCart({ product_id: product.id, quantity }))
   }
 
   const handleAddToWishlist = () => {
-    console.log('❤️ Add to Wishlist clicked:', { 
-      isAuthenticated, 
-      productId: product.id,
-      productData: product 
-    })
     if (!isAuthenticated) {
-      console.log('❌ Not authenticated, redirecting to login')
       navigate('/login')
       return
     }
@@ -60,7 +46,6 @@ const ProductDetailPage = () => {
       product_image: product.images?.[0]?.image || product.primary_image || ''
     }
     
-    console.log('✅ Dispatching addToWishlist action with:', wishlistData)
     dispatch(addToWishlist(wishlistData))
   }
 
@@ -71,21 +56,6 @@ const ProductDetailPage = () => {
       </div>
     )
   }
-
-  // Debug: Log the product data
-  console.log('🔍 ProductDetail - Full Product Data:', product)
-  console.log('🔍 ProductDetail - Product Fields:', {
-    title: product.title,
-    name: product.name,
-    price: product.price,
-    final_price: product.final_price,
-    description: product.description,
-    images: product.images,
-    category: product.category,
-    stock_quantity: product.stock_quantity,
-    stock: product.stock,
-    in_stock: product.in_stock
-  })
 
   return (
     <div className="min-h-screen bg-gray-50">

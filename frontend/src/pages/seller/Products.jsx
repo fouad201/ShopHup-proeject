@@ -18,7 +18,6 @@ const SellerProducts = () => {
   const fetchProducts = async () => {
     try {
       const data = await productService.getMyProducts()
-      console.log('📦 SELLER PRODUCTS: API response:', data)
       
       // Handle different response structures
       let productsArray = []
@@ -30,16 +29,8 @@ const SellerProducts = () => {
         productsArray = data.results
       }
       
-      console.log('📦 SELLER PRODUCTS: Setting products:', productsArray.length, 'items')
-      if (productsArray.length > 0) {
-        console.log('📦 SELLER PRODUCTS: First product structure:', productsArray[0])
-        console.log('📦 SELLER PRODUCTS: First product keys:', Object.keys(productsArray[0]))
-        console.log('📦 SELLER PRODUCTS: primary_image value:', productsArray[0].primary_image)
-        console.log('📦 SELLER PRODUCTS: primary_image type:', typeof productsArray[0].primary_image)
-      }
       setProducts(productsArray)
     } catch (error) {
-      console.error('❌ SELLER PRODUCTS: Error fetching products:', error)
       toast.error('Failed to fetch products')
       setProducts([]) // Ensure it's always an array
     } finally {

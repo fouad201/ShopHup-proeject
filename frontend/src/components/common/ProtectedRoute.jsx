@@ -26,7 +26,6 @@ const ProtectedRoute = ({ children }) => {
   // Only redirect if BOTH conditions are false
   // Don't mess with localStorage here - let the auth slice handle it
   if (!token || !isAuthenticated) {
-    console.log('🚫 Not authenticated, redirecting to login. Token:', !!token, 'Auth:', isAuthenticated)
     return <Navigate to="/login" replace />
   }
 

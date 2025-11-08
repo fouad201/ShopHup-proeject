@@ -29,28 +29,9 @@ const ProductCreatePage = () => {
   const [uploading, setUploading] = useState(false)
 
   useEffect(() => {
-    console.log('📦 PRODUCT CREATE: Fetching categories and brands...')
     dispatch(fetchCategories())
     dispatch(fetchBrands())
   }, [dispatch])
-
-  // Log categories when they load
-  useEffect(() => {
-    console.log('📦 PRODUCT CREATE: Categories updated:', {
-      isArray: Array.isArray(categories),
-      count: categories?.length || 0,
-      categories: categories
-    })
-  }, [categories])
-
-  // Log brands when they load
-  useEffect(() => {
-    console.log('📦 PRODUCT CREATE: Brands updated:', {
-      isArray: Array.isArray(brands),
-      count: brands?.length || 0,
-      brands: brands
-    })
-  }, [brands])
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -111,25 +92,14 @@ const ProductCreatePage = () => {
         discount_percentage: formData.discount_percentage || 0,
       }
       
-      console.log('📦 PRODUCT CREATE: Submitting data:', productData)
       const result = await dispatch(createProduct(productData))
-      
-      console.log('📦 PRODUCT CREATE: Result type:', result.type)
-      console.log('📦 PRODUCT CREATE: Full result:', result)
-      console.log('📦 PRODUCT CREATE: Payload:', result.payload)
       
       if (result.type === 'products/create/fulfilled') {
         // Try different paths to find the product and slug
         const createdProduct = result.payload?.product || result.payload
-        console.log('✅ Product created:', createdProduct)
-        console.log('✅ Product slug:', createdProduct?.slug)
-        console.log('✅ Image files count:', imageFiles.length)
         
         // Upload images if any were selected
         if (imageFiles.length > 0 && createdProduct?.slug) {
-          console.log(`🖼️ Starting upload of ${imageFiles.length} images...`)
-          console.log('🖼️ Product slug for upload:', createdProduct.slug)
-          
           let successCount = 0
           for (let i = 0; i < imageFiles.length; i++) {
             try {
@@ -140,7 +110,7 @@ const ProductCreatePage = () => {
               })
               successCount++
             } catch (imageError) {
-              console.error(`❌ Image ${i + 1} upload failed:`, imageError)
+              // Image upload failed, continue with others
             }
           }
           
@@ -152,18 +122,13 @@ const ProductCreatePage = () => {
             toast.error('Product created, but all images failed to upload')
           }
         } else {
-          console.log('⚠️ Skipping image upload:', {
-            hasImageFiles: imageFiles.length > 0,
-            hasSlug: !!createdProduct?.slug,
-            slug: createdProduct?.slug
-          })
           toast.success('Product created successfully!')
         }
         
         navigate('/seller/products')
       }
     } catch (error) {
-      console.error('❌ Product creation failed:', error)
+      // Error handled by Redux/toast
     } finally {
       setUploading(false)
     }

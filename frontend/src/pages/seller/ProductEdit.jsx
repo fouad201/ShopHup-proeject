@@ -122,7 +122,6 @@ const ProductEditPage = () => {
       setProductImages(productImages.filter(img => img.id !== imageId))
       toast.success('Image deleted successfully')
     } catch (error) {
-      console.error('Error deleting image:', error)
       toast.error('Failed to delete image')
     } finally {
       setDeletingImageId(null)
@@ -140,8 +139,6 @@ const ProductEditPage = () => {
       if (result.type === 'products/update/fulfilled') {
         // Upload new images if any
         if (newImageFiles.length > 0) {
-          console.log(`🖼️ Uploading ${newImageFiles.length} new images...`)
-          
           let successCount = 0
           for (let i = 0; i < newImageFiles.length; i++) {
             try {
@@ -152,7 +149,7 @@ const ProductEditPage = () => {
               })
               successCount++
             } catch (imageError) {
-              console.error(`❌ Image ${i + 1} upload failed:`, imageError)
+              // Image upload failed, continue with others
             }
           }
           
@@ -170,7 +167,6 @@ const ProductEditPage = () => {
         navigate('/seller/products')
       }
     } catch (error) {
-      console.error('❌ Product update failed:', error)
       toast.error('Failed to update product')
     } finally {
       setUploading(false)

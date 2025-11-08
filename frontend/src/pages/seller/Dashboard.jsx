@@ -18,9 +18,6 @@ const SellerDashboard = () => {
           productService.getMyProducts(),
         ])
         
-        console.log('📊 Dashboard Response:', dashboardResponse)
-        console.log('📦 Products Response:', myProductsResponse)
-        
         // Extract dashboard data (backend returns { success: true, dashboard: {...} })
         const dashboardData = dashboardResponse.dashboard || dashboardResponse
         
@@ -34,9 +31,6 @@ const SellerDashboard = () => {
           productsArray = myProductsResponse.results
         }
         
-        console.log('📊 Dashboard Data:', dashboardData)
-        console.log('📦 Products Count:', productsArray.length)
-        
         setStats({
           total_sales: dashboardData.total_sales || 0,
           total_orders: dashboardData.total_orders || 0,
@@ -47,15 +41,6 @@ const SellerDashboard = () => {
           total_products: productsArray.length || 0,
         })
       } catch (error) {
-        console.error('❌ Failed to fetch dashboard data:', error)
-        console.error('❌ Error details:', error.response?.data)
-        console.error('❌ Error status:', error.response?.status)
-        
-        // Check if it's a permission error
-        if (error.response?.status === 403) {
-          console.error('🚫 Permission denied - User is not a seller')
-        }
-        
         // Set default values on error
         setStats({
           total_sales: 0,

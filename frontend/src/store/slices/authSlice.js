@@ -26,26 +26,14 @@ export const login = createAsyncThunk(
   'auth/login',
   async (credentials, { rejectWithValue, dispatch }) => {
     try {
-      console.log('🔐 AUTH SLICE: Calling authService.login...')
       const data = await authService.login(credentials)
-      console.log('🔐 AUTH SLICE: Login service returned:', data)
-      
-      // Verify token was saved by authService
-      const tokenCheck = localStorage.getItem('accessToken')
-      console.log('🔐 AUTH SLICE: Token in storage after authService.login?', !!tokenCheck)
-      
-      if (!tokenCheck) {
-        console.error('❌ AUTH SLICE: authService.login succeeded but token not in storage!')
-      }
       
       // After successful login, load the user profile
-      console.log('🔐 AUTH SLICE: Loading user profile...')
       await dispatch(loadUser())
       
       toast.success('Login successful!')
       return data
     } catch (error) {
-      console.error('❌ AUTH SLICE: Login failed:', error)
       const message = error.response?.data?.message || error.response?.data?.detail || 'Login failed'
       toast.error(message)
       return rejectWithValue(message)
@@ -67,7 +55,6 @@ export const loadUser = createAsyncThunk(
         return rejectWithValue('No token found')
       }
       const data = await authService.getProfile()
-      console.log('🔐 AUTH SLICE: User data loaded:', data)
       return data
     } catch (error) {
       return rejectWithValue(error.response?.data)
@@ -186,12 +173,10 @@ const authSlice = createSlice({
         state.loading = true
       })
       .addCase(updateProfile.fulfilled, (state, action) => {
-        console.log('✅ AUTH SLICE: Profile updated, new user data:', action.payload)
         state.loading = false
         state.user = action.payload
       })
-      .addCase(updateProfile.rejected, (state, action) => {
-        console.error('❌ AUTH SLICE: Profile update failed:', action.payload)
+      .addCase(updateProfile.rejected, (state) => {
         state.loading = false
       })
       // Become Seller

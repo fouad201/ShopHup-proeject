@@ -61,11 +61,9 @@ const profileSlice = createSlice({
       })
       .addCase(fetchWishlist.fulfilled, (state, action) => {
         state.loading = false
-        console.log('❤️ PROFILE SLICE: fetchWishlist.fulfilled payload:', action.payload)
         // Backend returns {success: true, wishlist: {items: [...]}}, so extract the items
         const wishlist = action.payload.wishlist || action.payload
         state.wishlist = wishlist.items || wishlist || []
-        console.log('❤️ PROFILE SLICE: Wishlist items:', state.wishlist)
       })
       .addCase(fetchWishlist.rejected, (state, action) => {
         state.loading = false
@@ -73,13 +71,11 @@ const profileSlice = createSlice({
       })
       // Add to Wishlist
       .addCase(addToWishlist.fulfilled, (state, action) => {
-        console.log('❤️ PROFILE SLICE: addToWishlist.fulfilled payload:', action.payload)
         // Backend returns {success: true, item: {...}}, so extract the item
         const item = action.payload.item || action.payload
         if (item && !state.wishlist.find(w => w.id === item.id)) {
           state.wishlist.push(item)
         }
-        console.log('❤️ PROFILE SLICE: Wishlist after add:', state.wishlist)
       })
       // Remove from Wishlist
       .addCase(removeFromWishlist.fulfilled, (state, action) => {

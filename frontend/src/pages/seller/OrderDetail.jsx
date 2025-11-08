@@ -21,13 +21,10 @@ const SellerOrderDetail = () => {
   const fetchOrder = async () => {
     try {
       const data = await orderService.getSellerOrder(orderNumber)
-      console.log('📦 Seller Order Detail Response:', data)
       // Extract order from response (backend returns { success, order })
       const orderData = data.order || data
-      console.log('📦 Order data:', orderData)
       setOrder(orderData)
     } catch (error) {
-      console.error('❌ Failed to fetch order:', error)
       toast.error('Failed to fetch order details')
       navigate('/seller/orders')
     } finally {
@@ -49,7 +46,6 @@ const SellerOrderDetail = () => {
       toast.success('Order status updated successfully')
       fetchOrder()
     } catch (error) {
-      console.error('❌ Failed to update status:', error)
       toast.error('Failed to update order status')
     } finally {
       setUpdating(false)
@@ -71,7 +67,6 @@ const SellerOrderDetail = () => {
       toast.success('Payment status updated successfully')
       fetchOrder()
     } catch (error) {
-      console.error('❌ Failed to update payment status:', error)
       toast.error('Failed to update payment status')
     } finally {
       setUpdating(false)

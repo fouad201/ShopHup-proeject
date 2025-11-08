@@ -16,16 +16,10 @@ const SellerOrders = () => {
   const fetchOrders = async () => {
     try {
       const data = await orderService.getSellerOrders()
-      console.log('📦 Seller Orders Response:', data)
       // Extract orders array from response (backend returns { success, orders, count })
       const ordersArray = data.orders || data || []
-      console.log('📦 Setting orders:', ordersArray.length, 'orders')
       setOrders(ordersArray)
     } catch (error) {
-      console.error('❌ Failed to fetch orders:', error)
-      console.error('❌ Error response:', error.response?.data)
-      console.error('❌ Error status:', error.response?.status)
-      
       // Check if it's a permission error
       if (error.response?.status === 403) {
         toast.error('You need to be a seller to access this page. Please upgrade your account.')

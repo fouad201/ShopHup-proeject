@@ -26,19 +26,10 @@ const HomePage = () => {
   const { featuredProducts, popularProducts, categories, loading } = useSelector((state) => state.products)
 
   useEffect(() => {
-    console.log('🏠 HOME: Fetching products and categories...')
     dispatch(fetchFeaturedProducts())
     dispatch(fetchPopularProducts())
     dispatch(fetchCategories())
   }, [dispatch])
-
-  // Log categories when they change
-  useEffect(() => {
-    console.log('🏠 HOME: Categories updated:', {
-      count: categories?.length || 0,
-      categories: categories
-    })
-  }, [categories])
 
   // Map category names to icons
   const getCategoryIcon = (categoryName) => {

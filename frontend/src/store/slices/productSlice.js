@@ -88,7 +88,6 @@ export const createProduct = createAsyncThunk(
         || Object.values(error.response?.data || {}).flat().join(', ')
         || 'Failed to create product'
       toast.error(errorMessage)
-      console.error('❌ CREATE PRODUCT THUNK: Full error:', error.response?.data)
       return rejectWithValue(error.response?.data)
     }
   }
@@ -211,8 +210,6 @@ const productSlice = createSlice({
       })
       // Categories
       .addCase(fetchCategories.fulfilled, (state, action) => {
-        console.log('📂 PRODUCT SLICE: Categories fetched successfully:', action.payload)
-        
         // Handle different response structures
         let categoriesArray = []
         if (Array.isArray(action.payload)) {
@@ -227,10 +224,8 @@ const productSlice = createSlice({
         }
         
         state.categories = categoriesArray
-        console.log('📂 PRODUCT SLICE: ✅ Categories stored:', state.categories.length, 'items')
       })
-      .addCase(fetchCategories.rejected, (state, action) => {
-        console.error('❌ PRODUCT SLICE: Failed to fetch categories:', action.error)
+      .addCase(fetchCategories.rejected, (state) => {
         state.categories = []
       })
       // Brands

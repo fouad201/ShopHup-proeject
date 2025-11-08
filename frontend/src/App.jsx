@@ -13,6 +13,7 @@ import CartPage from './pages/Cart'
 import CheckoutPage from './pages/Checkout'
 import LoginPage from './pages/auth/Login'
 import RegisterPage from './pages/auth/Register'
+import ActivatePage from './pages/auth/Activate'
 import ProfilePage from './pages/auth/Profile'
 import OrdersPage from './pages/Orders'
 import OrderDetailPage from './pages/OrderDetail'
@@ -48,6 +49,7 @@ function App() {
         <Route path="products/:slug" element={<ProductDetailPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
+        <Route path="activate/:token" element={<ActivatePage />} />
         
         {/* Protected Routes */}
         <Route path="cart" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />

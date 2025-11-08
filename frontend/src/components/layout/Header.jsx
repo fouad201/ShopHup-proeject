@@ -25,7 +25,6 @@ const Header = () => {
   useEffect(() => {
     const token = localStorage.getItem('accessToken')
     if (token && isAuthenticated && !user && !loading && !hasAttemptedLoad.current) {
-      console.log('📋 HEADER: User authenticated but no user data, loading once...')
       hasAttemptedLoad.current = true // Mark as attempted
       dispatch(loadUser())
     }
