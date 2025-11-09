@@ -6,6 +6,20 @@ const api = axios.create({
   baseURL: API_URL,
 })
 
+// Public API instance without authentication (for password reset, registration, etc.)
+export const publicApi = axios.create({
+  baseURL: API_URL,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+// Error handling for publicApi
+publicApi.interceptors.response.use(
+  (response) => response,
+  (error) => Promise.reject(error)
+)
+
 // Request interceptor to add auth token and set appropriate Content-Type
 api.interceptors.request.use(
   (config) => {

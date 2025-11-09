@@ -59,9 +59,9 @@ const ProductDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-lg shadow-sm p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div className="bg-white rounded-lg shadow-sm p-4 sm:p-6 lg:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             {/* Images with Slider */}
             <div>
               <div className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden mb-4 group">
@@ -128,13 +128,13 @@ const ProductDetailPage = () => {
             <div>
               {/* Category */}
               {product.category && (
-                <p className="text-sm text-gray-500 uppercase tracking-wide mb-2">
+                <p className="text-xs sm:text-sm text-gray-500 uppercase tracking-wide mb-2">
                   {product.category.name}
                 </p>
               )}
 
               {/* Title */}
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">{product.title || product.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">{product.title || product.name}</h1>
 
               {/* Rating */}
               {product.average_rating > 0 && (
@@ -161,16 +161,16 @@ const ProductDetailPage = () => {
 
               {/* Price */}
               <div className="mb-6">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-4xl font-bold text-gray-900">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                  <span className="text-3xl sm:text-4xl font-bold text-gray-900">
                     ${product.price}
                   </span>
                   {product.original_price > product.price && (
                     <>
-                      <span className="text-2xl text-gray-500 line-through">
+                      <span className="text-xl sm:text-2xl text-gray-500 line-through">
                         ${product.original_price}
                       </span>
-                      <span className="bg-red-500 text-white text-sm font-semibold px-2.5 py-1 rounded">
+                      <span className="bg-red-500 text-white text-xs sm:text-sm font-semibold px-2 sm:px-2.5 py-1 rounded">
                         -{product.discount_percentage}%
                       </span>
                     </>
@@ -227,11 +227,12 @@ const ProductDetailPage = () => {
               )}
 
               {/* Actions */}
-              <div className="flex gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
                 <Button
                   onClick={handleAddToCart}
                   disabled={(product.stock_quantity || product.stock) <= 0}
-                  className="flex-1 flex items-center justify-center"
+                  className="flex-1 flex items-center justify-center text-sm sm:text-base"
+                  fullWidth
                 >
                   <FiShoppingCart className="mr-2" />
                   Add to Cart
@@ -239,9 +240,10 @@ const ProductDetailPage = () => {
                 <Button
                   onClick={handleAddToWishlist}
                   variant="outline"
-                  className="px-4"
+                  className="w-full sm:w-auto px-4 py-2"
                 >
-                  <FiHeart size={20} />
+                  <FiHeart size={20} className="sm:mx-0 mx-auto" />
+                  <span className="sm:hidden ml-2">Add to Wishlist</span>
                 </Button>
               </div>
 

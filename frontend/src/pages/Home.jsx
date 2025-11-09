@@ -110,7 +110,7 @@ const HomePage = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8">Shop by Category</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {categories.slice(0, 6).map((category) => (
+              {categories.map((category) => (
                 <Link
                   key={category.id}
                   to={`/products?category=${category.slug}`}
@@ -188,15 +188,15 @@ const HomePage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-primary-600 text-white">
+      <section className="py-12 sm:py-16 bg-primary-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">Want to Sell on ShopHub?</h2>
-          <p className="text-xl mb-8 text-primary-100">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Want to Sell on ShopHub?</h2>
+          <p className="text-lg sm:text-xl mb-6 sm:mb-8 text-primary-100">
             Join thousands of sellers and grow your business
           </p>
           <Link
             to="/register"
-            className="inline-block bg-white text-primary-600 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors"
+            className="inline-block bg-white text-primary-600 font-semibold px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm sm:text-base"
           >
             Start Selling
           </Link>

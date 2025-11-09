@@ -14,8 +14,10 @@ export const register = createAsyncThunk(
       const message = error.response?.data?.message 
         || error.response?.data?.error
         || error.response?.data?.detail
+        || Object.values(error.response?.data?.errors || {}).flat().join(', ')
         || Object.values(error.response?.data || {}).flat().join(', ')
         || 'Registration failed'
+      
       toast.error(message)
       return rejectWithValue(error.response?.data || message)
     }

@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateProfile, becomeSeller, loadUser } from '../../store/slices/authSlice'
+import authService from '../../services/authService'
 import Button from '../../components/common/Button'
 import Input from '../../components/common/Input'
 import Card from '../../components/common/Card'
 import Loading from '../../components/common/Loading'
-import { FiUser, FiMail, FiPackage } from 'react-icons/fi'
+import { FiUser, FiMail, FiPackage, FiLock } from 'react-icons/fi'
+import toast from 'react-hot-toast'
 
 const ProfilePage = () => {
   const dispatch = useDispatch()
@@ -25,6 +27,15 @@ const ProfilePage = () => {
   const [profilePicture, setProfilePicture] = useState(null)
   const [profilePicturePreview, setProfilePicturePreview] = useState(null)
   const [isEditing, setIsEditing] = useState(false)
+  
+  // Password change state
+  const [showPasswordChange, setShowPasswordChange] = useState(false)
+  const [passwordData, setPasswordData] = useState({
+    current_password: '',
+    new_password: '',
+    confirm_password: ''
+  })
+  const [passwordLoading, setPasswordLoading] = useState(false)
 
   // Load user data on mount ONLY ONCE if not already loaded
   useEffect(() => {
@@ -108,6 +119,52 @@ const ProfilePage = () => {
         // Navigate to seller dashboard after becoming a seller
         window.location.href = '/seller/dashboard'
       }
+    }
+  }
+
+  const handlePasswordChange = (e) => {
+    setPasswordData({ ...passwordData, [e.target.name]: e.target.value })
+  }
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault()
+    
+    // Validation
+    if (passwordData.new_password.length < 8) {
+      toast.error('New password must be at least 8 characters long')
+      return
+    }
+    
+    if (passwordData.new_password !== passwordData.confirm_password) {
+      toast.error('New passwords do not match')
+      return
+    }
+    
+    if (passwordData.current_password === passwordData.new_password) {
+      toast.error('New password must be different from current password')
+      return
+    }
+    
+    setPasswordLoading(true)
+    
+    try {
+      const response = await authService.changePassword(passwordData)
+      
+      if (response.success) {
+        toast.success('Password changed successfully!')
+        setPasswordData({
+          current_password: '',
+          new_password: '',
+          confirm_password: ''
+        })
+        setShowPasswordChange(false)
+      } else {
+        toast.error(response.message || 'Failed to change password')
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Failed to change password')
+    } finally {
+      setPasswordLoading(false)
     }
   }
 
@@ -389,6 +446,83 @@ const ProfilePage = () => {
                     {user?.is_seller ? 'Seller & Customer' : 'Customer'}
                   </p>
                 </div>
+              </div>
+            )}
+          </Card>
+        </div>
+
+        {/* Security Section - Change Password */}
+        <div className="mt-6">
+          <Card>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center">
+                <FiLock className="mr-2 text-gray-600" />
+                <h3 className="text-xl font-semibold">Security</h3>
+              </div>
+              {!showPasswordChange && (
+                <Button variant="outline" onClick={() => setShowPasswordChange(true)}>
+                  Change Password
+                </Button>
+              )}
+            </div>
+
+            {showPasswordChange ? (
+              <form onSubmit={handlePasswordSubmit} className="max-w-md">
+                <div className="space-y-4">
+                  <Input
+                    label="Current Password"
+                    type="password"
+                    name="current_password"
+                    value={passwordData.current_password}
+                    onChange={handlePasswordChange}
+                    placeholder="Enter current password"
+                    required
+                  />
+
+                  <Input
+                    label="New Password"
+                    type="password"
+                    name="new_password"
+                    value={passwordData.new_password}
+                    onChange={handlePasswordChange}
+                    placeholder="Enter new password (min 8 characters)"
+                    required
+                  />
+
+                  <Input
+                    label="Confirm New Password"
+                    type="password"
+                    name="confirm_password"
+                    value={passwordData.confirm_password}
+                    onChange={handlePasswordChange}
+                    placeholder="Confirm new password"
+                    required
+                  />
+
+                  <div className="flex gap-3 pt-2">
+                    <Button type="submit" disabled={passwordLoading}>
+                      {passwordLoading ? 'Changing...' : 'Change Password'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setShowPasswordChange(false)
+                        setPasswordData({
+                          current_password: '',
+                          new_password: '',
+                          confirm_password: ''
+                        })
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              </form>
+            ) : (
+              <div>
+                <p className="text-gray-600">Keep your account secure by changing your password regularly.</p>
               </div>
             )}
           </Card>

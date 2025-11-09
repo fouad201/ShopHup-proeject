@@ -64,10 +64,10 @@ const CartPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">Shopping Cart</h1>
-          <Button variant="outline" onClick={handleClearCart}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold">Shopping Cart</h1>
+          <Button variant="outline" onClick={handleClearCart} className="text-sm sm:text-base">
             Clear Cart
           </Button>
         </div>
@@ -76,14 +76,14 @@ const CartPage = () => {
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
             {items.map((item) => (
-              <div key={item.id} className="bg-white rounded-lg p-6 shadow-sm">
-                <div className="flex items-center gap-4">
+              <div key={item.id} className="bg-white rounded-lg p-4 sm:p-6 shadow-sm">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   {/* Image */}
                   <Link to={`/products/${item.product.slug}`} className="flex-shrink-0">
                     <img
                       src={getProductImageUrl(item.product)}
                       alt={item.product.title || item.product.name}
-                      className="w-24 h-24 object-cover rounded-lg"
+                      className="w-full sm:w-24 h-40 sm:h-24 object-cover rounded-lg"
                       onError={(e) => {
                         e.target.onerror = null
                         e.target.src = '/placeholder-product.jpg'
@@ -92,41 +92,57 @@ const CartPage = () => {
                   </Link>
 
                   {/* Details */}
-                  <div className="flex-grow">
+                  <div className="flex-grow w-full">
                     <Link
                       to={`/products/${item.product.slug}`}
-                      className="font-semibold text-lg text-gray-900 hover:text-primary-600"
+                      className="font-semibold text-base sm:text-lg text-gray-900 hover:text-primary-600 line-clamp-2"
                     >
                       {item.product.title || item.product.name}
                     </Link>
-                    <p className="text-gray-600 mt-1">${item.product.price} each</p>
+                    <p className="text-gray-600 mt-1 text-sm sm:text-base">${item.product.price} each</p>
+                    
+                    {/* Mobile Price */}
+                    <p className="sm:hidden text-lg font-bold text-gray-900 mt-2">
+                      ${(item.product.price * item.quantity).toFixed(2)}
+                    </p>
                     
                     {/* Quantity Controls */}
-                    <div className="flex items-center space-x-3 mt-3">
+                    <div className="flex items-center justify-between sm:justify-start gap-3 mt-3">
+                      <div className="flex items-center space-x-3">
+                        <button
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                          className="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100"
+                        >
+                          -
+                        </button>
+                        <span className="w-12 text-center font-medium">{item.quantity}</span>
+                        <button
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                          className="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100"
+                        >
+                          +
+                        </button>
+                      </div>
+                      
+                      {/* Mobile Remove Button */}
                       <button
-                        onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
-                        className="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100"
+                        onClick={() => handleRemoveItem(item.id)}
+                        className="sm:hidden text-red-600 hover:text-red-700 flex items-center text-sm"
                       >
-                        -
-                      </button>
-                      <span className="w-12 text-center font-medium">{item.quantity}</span>
-                      <button
-                        onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
-                        className="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100"
-                      >
-                        +
+                        <FiTrash2 className="mr-1" />
+                        Remove
                       </button>
                     </div>
                   </div>
 
-                  {/* Price and Remove */}
-                  <div className="text-right">
+                  {/* Desktop Price and Remove */}
+                  <div className="hidden sm:block text-right flex-shrink-0">
                     <p className="text-xl font-bold text-gray-900 mb-4">
                       ${(item.product.price * item.quantity).toFixed(2)}
                     </p>
                     <button
                       onClick={() => handleRemoveItem(item.id)}
-                      className="text-red-600 hover:text-red-700 flex items-center"
+                      className="text-red-600 hover:text-red-700 flex items-center justify-end text-sm"
                     >
                       <FiTrash2 className="mr-1" />
                       Remove

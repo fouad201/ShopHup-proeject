@@ -54,17 +54,17 @@ const OrdersPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">My Orders</h1>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold">My Orders</h1>
           <Button
             variant="outline"
             onClick={handleRefresh}
             disabled={loading}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 text-sm sm:text-base"
           >
             <FiRefreshCw className={loading ? 'animate-spin' : ''} />
-            Refresh
+            <span className="hidden sm:inline">Refresh</span>
           </Button>
         </div>
 
@@ -83,13 +83,13 @@ const OrdersPage = () => {
               <Link
                 key={order.id}
                 to={`/orders/${order.order_number}`}
-                className="block bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-all border border-gray-200"
+                className="block bg-white rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-all border border-gray-200"
               >
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   {/* Order Info */}
                   <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="font-bold text-lg text-gray-900">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
+                      <h3 className="font-bold text-base sm:text-lg text-gray-900">
                         Order #{order.order_number}
                       </h3>
                       <span

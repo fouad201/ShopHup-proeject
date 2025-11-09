@@ -1,21 +1,21 @@
-import api from './api'
+import api, { publicApi } from './api'
 
 const authService = {
   // Register new user
   register: async (userData) => {
-    const response = await api.post('/accounts/register/', userData)
+    const response = await publicApi.post('/accounts/register/', userData)
     return response.data
   },
 
   // Register seller
   registerSeller: async (userData) => {
-    const response = await api.post('/accounts/register_seller/', userData)
+    const response = await publicApi.post('/accounts/register_seller/', userData)
     return response.data
   },
 
   // Login
   login: async (credentials) => {
-    const response = await api.post('/accounts/login/', credentials)
+    const response = await publicApi.post('/accounts/login/', credentials)
     
     // Backend returns tokens nested in a 'tokens' object
     const tokens = response.data.tokens || response.data
@@ -76,6 +76,30 @@ const authService = {
   // Delete account
   deleteAccount: async () => {
     const response = await api.delete('/accounts/delete_account/')
+    return response.data
+  },
+
+  // Request password reset (forgot password)
+  requestPasswordReset: async (email) => {
+    const response = await publicApi.post('/accounts/password_reset/', { email })
+    return response.data
+  },
+
+  // Confirm password reset with token
+  confirmPasswordReset: async (token, passwordData) => {
+    const response = await publicApi.post(`/accounts/password-reset-confirm/${token}/`, passwordData)
+    return response.data
+  },
+
+  // Activate account
+  activateAccount: async (token) => {
+    const response = await publicApi.get(`/accounts/activate/${token}/`)
+    return response.data
+  },
+
+  // Resend activation email
+  resendActivation: async (email) => {
+    const response = await publicApi.post('/accounts/resend_activation/', { email })
     return response.data
   },
 }

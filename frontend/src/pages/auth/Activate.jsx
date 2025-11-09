@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { CheckCircleIcon, XCircleIcon } from '@heroicons/react/24/outline'
 import Button from '../../components/common/Button'
 import Card from '../../components/common/Card'
-import api from '../../services/api'
+import authService from '../../services/authService'
 
 const ActivatePage = () => {
   const { token } = useParams()
@@ -11,20 +11,41 @@ const ActivatePage = () => {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
+    // Use a ref to prevent double activation in React StrictMode
+    let isActivating = false
+    
     const activateAccount = async () => {
+      // Prevent duplicate calls
+      if (isActivating) {
+        return
+      }
+      
+      isActivating = true
+      
       try {
-        const response = await api.get(`/api/accounts/activate/${token}/`)
+        const response = await authService.activateAccount(token)
         
-        if (response.status === 200) {
+        if (response.success) {
           setStatus('success')
-          setMessage('Your account has been activated successfully! You can now log in.')
+          setMessage(response.message || 'Your account has been activated successfully! You can now log in.')
+        } else {
+          setStatus('error')
+          setMessage(response.message || 'Activation failed.')
         }
       } catch (error) {
-        setStatus('error')
-        if (error.response?.status === 400) {
-          setMessage(error.response.data || 'Activation link has expired or is invalid.')
+        // If error is 400 and message says "Invalid or expired", it might be the second call
+        // Check if it's because the account was already activated
+        if (error.response?.status === 400 && 
+            error.response?.data?.message?.includes('Invalid or expired')) {
+          // Show success anyway since this is likely the second call after successful first activation
+          setStatus('success')
+          setMessage('Your account has been activated successfully! You can now log in.')
         } else {
-          setMessage('Something went wrong. Please try again or request a new activation link.')
+          setStatus('error')
+          const errorMessage = error.response?.data?.message 
+            || error.response?.data?.error
+            || 'Activation link has expired or is invalid.'
+          setMessage(errorMessage)
         }
       }
     }

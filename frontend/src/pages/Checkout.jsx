@@ -174,11 +174,11 @@ const CheckoutPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Progress Steps */}
         <div className="mb-8">
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center px-4">
             {[1, 2, 3].map((step) => (
               <div key={step} className="flex items-center">
                 <div
-                  className={`flex items-center justify-center w-10 h-10 rounded-full ${
+                  className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-sm sm:text-base ${
                     currentStep >= step
                       ? 'bg-blue-600 text-white'
                       : 'bg-gray-300 text-gray-600'
@@ -188,7 +188,7 @@ const CheckoutPage = () => {
                 </div>
                 {step < 3 && (
                   <div
-                    className={`w-24 h-1 mx-2 ${
+                    className={`w-12 sm:w-24 h-1 mx-1 sm:mx-2 ${
                       currentStep > step ? 'bg-blue-600' : 'bg-gray-300'
                     }`}
                   />
@@ -196,15 +196,15 @@ const CheckoutPage = () => {
               </div>
             ))}
           </div>
-          <div className="flex justify-center mt-4 text-sm font-medium">
-            <span className={`w-32 text-center ${currentStep === 1 ? 'text-blue-600' : 'text-gray-500'}`}>
-              Shipping Address
+          <div className="flex justify-center mt-4 text-xs sm:text-sm font-medium px-2">
+            <span className={`w-20 sm:w-32 text-center ${currentStep === 1 ? 'text-blue-600' : 'text-gray-500'}`}>
+              Shipping
             </span>
-            <span className={`w-32 text-center ${currentStep === 2 ? 'text-blue-600' : 'text-gray-500'}`}>
-              Payment Method
+            <span className={`w-20 sm:w-32 text-center ${currentStep === 2 ? 'text-blue-600' : 'text-gray-500'}`}>
+              Payment
             </span>
-            <span className={`w-32 text-center ${currentStep === 3 ? 'text-blue-600' : 'text-gray-500'}`}>
-              Review & Confirm
+            <span className={`w-20 sm:w-32 text-center ${currentStep === 3 ? 'text-blue-600' : 'text-gray-500'}`}>
+              Review
             </span>
           </div>
         </div>
