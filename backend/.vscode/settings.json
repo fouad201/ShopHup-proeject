@@ -1,0 +1,29 @@
+{
+  // Indent Rainbow Configuration
+  "indentRainbow.indicatorStyle": "light",
+  "indentRainbow.lightIndicatorStyleLineWidth": 2,
+  "indentRainbow.colors": [
+    "rgba(64,64,16,0.3)",
+    "rgba(32,64,32,0.3)",
+    "rgba(64,32,64,0.3)",
+    "rgba(16,48,48,0.3)",
+    "rgba(128,32,32,0.3)"
+  ],
+  "indentRainbow.errorColor": "rgba(255,64,64,0.4)",
+  "indentRainbow.tabmixColor": "rgba(255,64,255,0.3)",
+  
+  // Editor Indent Guides (Built-in)
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.renderWhitespace": "boundary",
+  
+  // Ensure spaces are used for Python
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  }
+}
+
+
